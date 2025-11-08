@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR CODE GENERATOR</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            align-items: center;
+            background-image: linear-gradient(50deg, black, rgb(91, 21, 221));
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+
+        .container {
+          
+            background-color: rgba(165, 11, 122, 0.186);
+            border-radius: 10px;
+            box-shadow: 0px 1px 8px 7px;
+            padding: 10px;
+            text-align: center;
+
+        }
+
+        .container h1 {
+            color: white;
+        }
+
+        .form-div input {
+            text-align: center;
+            width: 100%;
+            border-radius: 10px;
+            border: none;
+            font-size: 20px;
+        }
+
+        .form-div button {
+            color: rgb(14, 245, 61);
+            cursor: pointer;
+            font-size: 20px;
+            border-radius: 20px;
+            border: none;
+            padding: 5px;
+            background-image: linear-gradient(20deg, black, green);
+            transition: 0.3s;
+        }
+
+        .form-div button:hover {
+            color: white;
+            box-shadow: 0px 1px 7px 7px green;
+        }
+
+        .qrcode-div {
+            display: flex;
+            justify-content: center;
+            /* width: 80%; */
+            border-radius: 10px;
+            align-items: center;
+
+            border: 2px solid white;
+            background-color: black;
+            padding: 7px;
+
+        }
+
+        .qrcode-div img {
+            display: flex;
+            justify-content: center;
+            border-radius: 10px;
+            /* margin: 8px; */
+            width: 100%;
+
+        }
+
+        .download_div button {
+            border-radius: 20px;
+            border: none;
+            padding: 5px;
+            font-size: 17px;
+            cursor: pointer;
+            background-image: linear-gradient(30deg, rgb(12, 70, 12) 40%, hsl(287, 83%, 48%) 90%);
+            transition: 0.6s;
+        }
+
+        .download_div button a {
+            text-decoration: none;
+            color: white;
+            transition: 0.6s;
+        }
+
+        .download_div button:hover {
+            box-shadow: 0px 1px 7px 7px rgb(91, 21, 221);
+        }
+
+        .download_div button a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        
+
+        <div class="form-div">
+            <h1>QR CODE GENERATOR</h1><br>
+            <form action="/generate_qrcode" method="post">
+
+                <input type="text" name="text" id="text" placeholder="enter your url / text" required><br><br>
+
+                <button type="submit">Generate</button><br><br>
+            </form>
+        </div>
+
+        <% if(qrcode_img) { %>
+            <div class="qrcode-div">
+
+
+                <img src="<%= qrcode_img %>" alt="QRCODE">
+
+
+            </div><br>
+            <div class="download_div">
+                <button><a href="<%= qrcode_img %>" download="qrcode.png">Download Qr Code</a></button>
+            </div>
+            <% } %>
+    </div>
+
+</body>
+
+</html>
